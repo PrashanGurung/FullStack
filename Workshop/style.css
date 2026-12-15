@@ -293,3 +293,66 @@ footer small {
   letter-spacing: 0.08em;
   color: var(--accent);
 }
+
+/* WEEK 4: CRUD, SEARCH, PAGINATION */
+.card-actions { margin: 1rem 0 0; display: flex; gap: 1.2rem; }
+.card-actions a {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.search-form input[type="search"] { flex: 1; min-width: 160px; }
+.search-form a { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+input[type="text"], input[type="search"], input[type="number"], select, textarea {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--stone);
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.button { border: 0; cursor: pointer; }
+
+.pagination { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.pagination a {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+  border: 1px solid var(--stone);
+  padding: 0.35rem 0.8rem;
+}
+.pagination a:hover { border-color: var(--accent); }
+.pagination a.current { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.form-page { display: block; max-width: 640px; }
+.course-form { display: flex; flex-direction: column; gap: 0.4rem; }
+.course-form label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--stone-text);
+  margin-top: 0.9rem;
+}
+.form-buttons { display: flex; gap: 1.2rem; align-items: center; margin-top: 1.5rem; }
+.form-note { margin: 0.9rem 0 0.3rem; font-size: 0.85rem; color: var(--stone-text); }
+.form-preview { max-width: 220px; border: 1px solid var(--stone); }
+
+.errors {
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  padding: 0.9rem 1.2rem 0.9rem 2rem;
+  margin: 0 0 1.5rem;
+}
+p.errors { padding-left: 1.2rem; }
