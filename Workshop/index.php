@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/session_config.php';
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
@@ -107,7 +108,7 @@ include __DIR__ . '/header.php';
             <p>No records found.</p>
           <?php endif; ?>
           <?php foreach ($featuredCourses as $index => $course): ?>
-            <?php $isFeature = ($index === 0 && $page === 1); $showActions = true; ?>
+            <?php $isFeature = ($index === 0 && $page === 1); $showActions = isset($_SESSION['user_id']); ?>
             <?php include __DIR__ . '/card.php'; ?>
           <?php endforeach; ?>
         </div>

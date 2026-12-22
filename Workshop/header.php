@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/session_config.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,8 +16,14 @@
         <li><a href="index.php#about">About</a></li>
         <li><a href="index.php#topics">Topics</a></li>
         <li><a href="index.php#beginner">Beginner</a></li>
-        <li><a href="add.php">Add Course</a></li>
         <li><a href="index.php#contact">Contact</a></li>
+        <?php if (isset($_SESSION['user_id'])): ?>
+          <li><a href="add.php">Add Course</a></li>
+          <li><a href="logout.php">Logout (<?= htmlspecialchars($_SESSION['username']) ?>)</a></li>
+        <?php else: ?>
+          <li><a href="login.php">Login</a></li>
+          <li><a href="register.php">Register</a></li>
+        <?php endif; ?>
       </ul>
     </nav>
   </header>

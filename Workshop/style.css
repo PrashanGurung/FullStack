@@ -314,7 +314,7 @@ footer small {
 .search-form input[type="search"] { flex: 1; min-width: 160px; }
 .search-form a { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; }
 
-input[type="text"], input[type="search"], input[type="number"], select, textarea {
+input[type="text"], input[type="password"], input[type="search"], input[type="number"], select, textarea {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--stone);
