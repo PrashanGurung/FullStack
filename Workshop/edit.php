@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/auth_check.php';
 require __DIR__ . '/connect.php';
+require __DIR__ . '/blade.php';
 require __DIR__ . '/functions.php';
 
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
@@ -78,13 +79,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 
-$pageTitle    = 'Edit Course';
-$submitLabel  = 'Save changes';
-$currentImage = $record['image_path'];
-include __DIR__ . '/header.php';
-?>
-  <main class="form-page">
-    <h1>Edit Course</h1>
-    <?php include __DIR__ . '/course_form.php'; ?>
-  </main>
-<?php include __DIR__ . '/footer.php'; ?>
+echo $blade->run('edit', [
+  'levels'       => $levels,
+  'values'       => $values,
+  'errors'       => $errors,
+  'currentImage' => $record['image_path'],
+]);

@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/auth_check.php';
 require __DIR__ . '/connect.php';
+require __DIR__ . '/blade.php';
 require __DIR__ . '/functions.php';
 
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
@@ -35,21 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 
-$pageTitle = 'Delete Course';
-include __DIR__ . '/header.php';
-?>
-  <main class="form-page">
-    <h1>Delete Course</h1>
-
-    <?php if ($error): ?>
-      <p class="errors"><?= htmlspecialchars($error) ?></p>
-    <?php endif; ?>
-
-    <p>Are you sure you want to delete <strong><?= htmlspecialchars($record['title']) ?></strong>?</p>
-
-    <form method="post" class="form-buttons">
-      <button type="submit" class="button">Yes, delete</button>
-      <a href="index.php">Cancel</a>
-    </form>
-  </main>
-<?php include __DIR__ . '/footer.php'; ?>
+echo $blade->run('delete', [
+  'title' => $record['title'],
+  'error' => $error,
+]);

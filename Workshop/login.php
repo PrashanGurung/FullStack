@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/session_config.php';
 require __DIR__ . '/connect.php';
+require __DIR__ . '/blade.php';
 
 $error = '';
 
@@ -22,23 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $error = 'Incorrect username or password.';
 }
 
-$pageTitle = 'Login';
-include __DIR__ . '/header.php';
-?>
-  <main class="form-page">
-    <h1>Login</h1>
-
-    <?php if ($error): ?>
-      <p class="errors"><?= htmlspecialchars($error) ?></p>
-    <?php endif; ?>
-
-    <form method="post" class="course-form">
-      <input type="text" name="username" placeholder="Username">
-      <input type="password" name="password" placeholder="Password">
-      <div class="form-buttons">
-        <button type="submit" class="button">Login</button>
-        <a href="register.php">Create an account</a>
-      </div>
-    </form>
-  </main>
-<?php include __DIR__ . '/footer.php'; ?>
+echo $blade->run('login', [
+  'error'         => $error,
+  'typedUsername' => trim($_POST['username'] ?? ''),
+]);

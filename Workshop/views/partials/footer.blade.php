@@ -2,8 +2,5 @@
     <p>Prashan Gurung</p>
     <p>Herald College Kathmandu</p>
     <p class="footer-mail"><a href="mailto:Prashan@example.com">Prashan@example.com</a></p>
-    <small>Built for 5CS045 Full Stack Web Development, Week 5.</small>
+    <small>Built for 5CS045 Full Stack Web Development, Week 6.</small>
   </footer>
-
-</body>
-</html>

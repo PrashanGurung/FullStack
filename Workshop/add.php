@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/auth_check.php';
 require __DIR__ . '/connect.php';
+require __DIR__ . '/blade.php';
 require __DIR__ . '/functions.php';
 
 $levels   = fetchLevels($pdo);
@@ -50,12 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 
-$pageTitle   = 'Add Course';
-$submitLabel = 'Add';
-include __DIR__ . '/header.php';
-?>
-  <main class="form-page">
-    <h1>Add Course</h1>
-    <?php include __DIR__ . '/course_form.php'; ?>
-  </main>
-<?php include __DIR__ . '/footer.php'; ?>
+echo $blade->run('add', [
+  'levels' => $levels,
+  'values' => $values,
+  'errors' => $errors,
+]);
